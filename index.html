@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>何浩 - 个人作品集</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif; background: #f5f5f7; color: #1d1d1f; line-height: 1.6; }
+.container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+
+/* Navigation */
+nav { background: #fff; border-radius: 12px; padding: 16px 24px; margin-bottom: 24px; display: flex; gap: 20px; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+nav a { color: #86868b; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+nav a:hover { color: #1d1d1f; }
+
+/* Profile Section */
+#profile { background: #fff; border-radius: 16px; padding: 40px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+#profile h2 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+#profile .subtitle { color: #86868b; font-size: 16px; margin-bottom: 16px; }
+#profile .tags { display: flex; gap: 8px; margin-bottom: 16px; }
+#profile .tags span { background: #f0f0f0; padding: 4px 12px; border-radius: 20px; font-size: 13px; color: #1d1d1f; }
+#profile .intro { color: #515154; font-size: 15px; line-height: 1.8; }
+
+/* Education */
+#education { background: #fff; border-radius: 16px; padding: 32px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+#education h3 { section_title }
+#education .edu-label { font-size: 13px; color: #86868b; margin-bottom: 12px; }
+#education h3 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+#education .edu-detail { color: #515154; font-size: 14px; margin-bottom: 4px; }
+#education .edu-items { display: flex; gap: 16px; margin-top: 12px; }
+#education .edu-item { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #515154; }
+#education .edu-icon { font-size: 16px; }
+
+/* Career */
+#career { background: #fff; border-radius: 16px; padding: 32px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+#career h3 { font-size: 20px; font-weight: 600; margin-bottom: 20px; }
+.job { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid #f0f0f0; }
+.job:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.job-header { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.job-title { font-size: 16px; font-weight: 600; }
+.job-company { color: #86868b; font-size: 14px; }
+.job-period { color: #86868b; font-size: 12px; }
+.job-current { background: #e8f5e9; color: #2e7d32; padding: 2px 8px; border-radius: 4px; font-size: 11px; }
+.job h4 { font-size: 14px; font-weight: 600; color: #1d1d1f; margin: 12px 0 6px; }
+.job h4::before { content: ''; margin-right: 0; }
+.job ul { list-style: none; padding: 0; }
+.job li { font-size: 14px; color: #515154; padding: 4px 0; padding-left: 16px; position: relative; }
+.job li::before { content: '•'; position: absolute; left: 4px; color: #86868b; }
+.job .tag { color: #1a5276; font-weight: 600; }
+
+/* Abilities */
+#abilities { background: #fff; border-radius: 16px; padding: 32px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+#abilities h3 { font-size: 20px; font-weight: 600; margin-bottom: 20px; }
+.ability-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.ability-card { background: #f5f5f7; border-radius: 12px; padding: 20px; }
+.ability-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.ability-card .desc { font-size: 13px; color: #86868b; margin-bottom: 8px; }
+.ability-card .skill-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.ability-card .skill-tags span { background: #fff; padding: 3px 10px; border-radius: 12px; font-size: 12px; color: #515154; }
+
+/* Evaluation */
+#evaluation { background: #fff; border-radius: 16px; padding: 32px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+#evaluation h3 { font-size: 20px; font-weight: 600; margin-bottom: 20px; }
+.eval-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px; }
+.eval-card { background: #f5f5f7; border-radius: 12px; padding: 20px; }
+.eval-icon { font-size: 24px; margin-bottom: 8px; }
+.eval-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.eval-card p { font-size: 13px; color: #515154; line-height: 1.6; }
+.quote-box { background: #f5f5f7; border-radius: 12px; padding: 24px; text-align: center; }
+.quote-mark { font-size: 48px; color: #86868b; line-height: 1; }
+.quote-text { font-size: 15px; color: #1d1d1f; font-style: italic; margin-top: 8px; }
+
+/* Footer */
+footer { text-align: center; color: #86868b; font-size: 12px; padding: 20px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- Navigation -->
+<nav>
+<a href="#profile">简介</a>
+<a href="#education">教育</a>
+<a href="#career">经历</a>
+<a href="#abilities">能力</a>
+<a href="#evaluation">评价</a>
+</nav>
+
+<!-- 1. 个人简介 -->
+<div id="profile">
+<h2>何浩</h2>
+<p class="subtitle">快手科技 · 企业社会责任部（CSR） · 项目助理</p>
+<div class="tags">
+<span>公益项目管理</span>
+<span>非遗传承</span>
+<span>品牌传播</span>
+<span>内容运营</span>
+</div>
+<p class="intro">
+专注于公益项目端到端执行，从方案策划到落地评估全流程把控。擅长内容运营与资源整合，推动非遗传习学堂在青海、甘肃、山西累计开课556节覆盖101校惠及17915人次，老铁帮老铁话题曝光增量4.5亿+，让公益项目真正落地生根。
+</p>
+</div>
+
+<!-- 2. 毕业院校 -->
+<div id="education">
+<p class="edu-label">本科</p>
+<h3>华北理工大学</h3>
+<p class="edu-detail">专业：新能源科学与工程 | 学制：4年</p>
+<p class="edu-detail">⏱ 2019年 - 2023年</p>
+<div class="edu-items">
+<div class="edu-item"><span class="edu-icon">🏆</span>2019-2023 本科学历</div>
+<div class="edu-item"><span class="edu-icon">📚</span>新能源科学与工程专业</div>
+<div class="edu-item"><span class="edu-icon">🎯</span>2023年8月入职快手CSR</div>
+</div>
+</div>
+
+<!-- 3. 工作经历 -->
+<div id="career">
+<h3>工作经历</h3>
+
+<!-- 当前工作 -->
+<div class="job">
+<div class="job-header">
+<span class="job-title">项目助理</span>
+<span class="job-company">快手科技 · CSR部门</span>
+<span class="job-current">当前在职</span>
+</div>
+<span class="job-period">⏱ 2023年8月至今</span>
+
+<h4>📋 工作内容</h4>
+<ul>
+<li>负责<b class="tag">非遗传习学堂</b>项目推进：青海/甘肃/山西三省覆盖，累计开课<b class="tag">556节</b>，覆盖<b class="tag">101校</b>，惠及<b class="tag">17915人次</b></li>
+<li>负责<b class="tag">老铁帮老铁</b>品牌征稿活动：4月三农征稿<b class="tag">4.5亿</b>话题增量，5月剧情征稿预期<b class="tag">5亿</b>曝光</li>
+<li>负责<b class="tag">启智未来学堂/AI兴趣课</b>：山东夏蔚+甘肃会宁+青海官亭三地执行，可灵AI体验课</li>
+<li>统筹<b class="tag">CSR品牌传播</b>：7个H5专题页全链路、14份设计物料、红包封面/达人授牌/专题片脚本</li>
+<li>负责<b class="tag">春耕答疑直播</b>：吉林农科院专家直播，单场<b class="tag">21.3万</b>观众（70倍增长）</li>
+<li>搭建<b class="tag">元中心小为</b>公益vlog账号：选题池+内容采集（13章节）+78个视频PID审核</li>
+<li>负责<b class="tag">CSR中台</b>：流量扶持机制、快小花徽章、定向捐赠SOP、基金会评级（90%）</li>
+<li>支持<b class="tag">直播全链路</b>：报白/测试/开播，直播脚本撰写</li>
+</ul>
+
+<h4>🏆 工作成果</h4>
+<ul>
+<li>非遗项目：556节课 · 101校 · 17915人次 · 基金会评级90%</li>
+<li>老铁帮老铁：话题曝光4.5亿+ · VV2000万+ · 75条稿件 · 20位达人 · 预算优化30%</li>
+<li>品牌传播：7个H5专题页 · 14份设计物料 · 294篇工作文档系统化沉淀</li>
+<li>直播峰值：21.3万观众（日常3000人，增长70倍+）</li>
+</ul>
+</div>
+
+<!-- 2024年线上工作 -->
+<div class="job">
+<div class="job-header">
+<span class="job-title">线上运营（60%） + 线下执行（40%）</span>
+</div>
+<span class="job-period">⏱ 2024年重点方向</span>
+
+<h4>📋 工作内容</h4>
+<ul>
+<li>全链路承接<b class="tag">7个H5专题页</b>设计/搭建/维护（幸福大讲堂、非遗传习学堂等）</li>
+<li>完成<b class="tag">14份主K及延展</b>设计物料产出（电脑教室、共享直播间、非遗、老博会等）</li>
+<li>支持组内<b class="tag">全部直播</b>工作：报白/测试/开播全链路</li>
+<li>挖掘端内优质用户，为项目工作做好前置</li>
+</ul>
+</div>
+</div>
+
+<!-- 6. 能力 -->
+<div id="abilities">
+<h3>拥有的能力</h3>
+<div class="ability-grid">
+<div class="ability-card">
+<h4>项目管理</h4>
+<p class="desc">端到端项目执行，从方案策划到落地评估全流程把控</p>
+<div class="skill-tags">
+<span>方案撰写</span><span>活动执行</span><span>OKR管理</span><span>复盘沉淀</span>
+</div>
+</div>
+<div class="ability-card">
+<h4>内容运营</h4>
+<p class="desc">选题池搭建到视频审核筛选，内容质量三维把控</p>
+<div class="skill-tags">
+<span>选题池</span><span>视频审核</span><span>封面把控</span><span>话题运营</span>
+</div>
+</div>
+<div class="ability-card">
+<h4>品牌传播</h4>
+<p class="desc">H5全链路+设计统筹+直播支持，品牌物料闭环管理</p>
+<div class="skill-tags">
+<span>H5搭建</span><span>设计管理</span><span>直播支持</span><span>物料统筹</span>
+</div>
+</div>
+<div class="ability-card">
+<h4>跨部门协作</h4>
+<p class="desc">整合三农/剧情/PR多方资源，4方联合风控流程</p>
+<div class="skill-tags">
+<span>垂类协作</span><span>风控流程</span><span>专家对接</span><span>资源整合</span>
+</div>
+</div>
+<div class="ability-card">
+<h4>数据分析</h4>
+<p class="desc">量化评估项目效果，用数据验证假设驱动优化</p>
+<div class="skill-tags">
+<span>数据追踪</span><span>VV统计</span><span>ROI量化</span><span>预算优化</span>
+</div>
+</div>
+<div class="ability-card">
+<h4>文档沉淀</h4>
+<p class="desc">294篇工作文档系统化管理，知识复用与团队传承</p>
+<div class="skill-tags">
+<span>周报日报</span><span>项目文档</span><span>述职报告</span><span>知识库</span>
+</div>
+</div>
+</div>
+</div>
+
+<!-- 7. 自我评价 -->
+<div id="evaluation">
+<h3>自我评价</h3>
+<div class="eval-grid">
+<div class="eval-card">
+<p class="eval-icon">🎯</p>
+<h4>目标驱动</h4>
+<p>以OKR为框架制定工作目标，2025年三大OKR完成度达90%、80%、90%，善于将宏大愿景拆解为可执行路径。</p>
+</div>
+<div class="eval-card">
+<p class="eval-icon">🔥</p>
+<h4>执行力强</h4>
+<p>从非遗556节课覆盖101校到老铁帮老铁征稿活动，294篇文档见证每个环节的扎实执行。</p>
+</div>
+<div class="eval-card">
+<p class="eval-icon">🌱</p>
+<h4>持续成长</h4>
+<p>2023年入职即投入非遗核心项目，2026年拓展老铁帮老铁+元中心小为+品牌传播，持续拓展能力边界。</p>
+</div>
+<div class="eval-card">
+<p class="eval-icon">🧩</p>
+<h4>资源整合</h4>
+<p>整合平台流量扶持与达人资源，联动三农/剧情/PR多部门，预算优化30%，让每一份资源发挥最大价值。</p>
+</div>
+</div>
+<div class="quote-box">
+<p class="quote-mark">"</p>
+<p class="quote-text">用内容连接善意，让普通人帮助普通人——不是靠口号，而是靠294篇文档和556节课的扎实执行。</p>
+</div>
+</div>
+
+<!-- Footer -->
+<footer>
+<p>何浩 · wb_hehao03 · 快手CSR · 2026</p>
+<p style="margin-top:4px">基于294篇Docs + 3篇述职报告 + 4368篇团队文档生成</p>
+</footer>
+
+</div>
+</body>
+</html>
